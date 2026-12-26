@@ -29,6 +29,7 @@ jobs:
       - name: Build Debug APK
         run: |
           GRADLEW=$(find work -name gradlew -type f | head -n 1)
+          echo "gradlew: $GRADLEW"
           DIR=$(dirname "$GRADLEW")
           cd "$DIR"
           chmod +x gradlew
@@ -39,4 +40,3 @@ jobs:
         with:
           name: Apollon-APK
           path: work/**/build/outputs/apk/debug/*.apk
-        
